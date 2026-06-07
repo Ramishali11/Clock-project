@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Clock</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(to bottom right, #0f172a, #000);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .clock-card {
+    background: rgba(30, 41, 59, 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    border-radius: 24px;
+    padding: 40px 64px;
+    box-shadow: 0 25px 50px -12px rgba(34, 211, 238, 0.2);
+    text-align: center;
+  }
+
+  .time {
+    color: #22d3ee;
+    font-size: 80px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 20px rgba(34, 211, 238, 0.7);
+  }
+
+  .ampm {
+    color: #facc15;
+    font-size: 28px;
+    margin-top: 12px;
+  }
+
+  .date {
+    color: #94a3b8;
+    font-size: 20px;
+    margin-top: 16px;
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 768px) {
+    .clock-card {
+      padding: 32px 24px;
+    }
+    .time {
+      font-size: 48px;
+    }
+    .ampm {
+      font-size: 24px;
+    }
+    .date {
+      font-size: 18px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="clock-card">
+    <div id="time" class="time">00:00:00</div>
+    <div id="ampm" class="ampm">AM</div>
+    <div id="date" class="date">Loading...</div>
+  </div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  
+  let hours = now.getHours();
+  let minutes = now.getMinutes();
+  let seconds = now.getSeconds();
+  
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12 || 12;
+  
+  hours = String(hours).padStart(2, '0');
+  minutes = String(minutes).padStart(2, '0');
+  seconds = String(seconds).padStart(2, '0');
+  
+  const dateStr = now.toLocaleDateString('en-US', { 
+    weekday: 'long', 
+    year: 'numeric', 
+    month: 'short', 
+    day: 'numeric' 
+  });
+  
+  document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+  document.getElementById('ampm').textContent = ampm;
+  document.getElementById('date').textContent = dateStr;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
